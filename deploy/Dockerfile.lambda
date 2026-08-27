@@ -1,0 +1,17 @@
+# AWS Lambda container image — alternative/serverless deployment path.
+# Render (../deploy/Dockerfile) is the actual deployment target for this
+# project; this exists to document/support a serverless option.
+FROM public.ecr.aws/lambda/python:3.11
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt mangum
+
+COPY app ${LAMBDA_TASK_ROOT}/app
+COPY agent ${LAMBDA_TASK_ROOT}/agent
+COPY retrieval ${LAMBDA_TASK_ROOT}/retrieval
+COPY off_ingest ${LAMBDA_TASK_ROOT}/off_ingest
+COPY data ${LAMBDA_TASK_ROOT}/data
+COPY deploy/lambda_handler.py ${LAMBDA_TASK_ROOT}/deploy/lambda_handler.py
+COPY deploy/__init__.py ${LAMBDA_TASK_ROOT}/deploy/__init__.py
+
+CMD ["deploy.lambda_handler.handler"]

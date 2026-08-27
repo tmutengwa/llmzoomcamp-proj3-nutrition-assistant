@@ -1,0 +1,46 @@
+# AWS SAM template — alternative/serverless deployment path.
+# Render (../render.yaml) is the actual deployment target for this project;
+# this exists so the API can also run on Lambda + API Gateway if desired.
+#
+# Deploy (from repo root):
+#   sam build --template deploy/template.yaml
+#   sam deploy --guided
+# (verify exact `sam` CLI flags against current AWS docs — the CLI surface
+# changes between versions)
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Nutrition Facts Assistant API (serverless alternative to the Render deployment)
+
+Parameters:
+  OpenAIApiKey:
+    Type: String
+    NoEcho: true
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 1024
+
+Resources:
+  NutritionAssistantFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Environment:
+        Variables:
+          OPENAI_API_KEY: !Ref OpenAIApiKey
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+    Metadata:
+      DockerTag: latest
+      DockerContext: ..
+      Dockerfile: deploy/Dockerfile.lambda
+
+Outputs:
+  ApiUrl:
+    Description: Invoke URL for the HTTP API
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/"

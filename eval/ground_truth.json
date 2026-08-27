@@ -1,0 +1,242 @@
+[
+  {
+    "query": "wasa calories",
+    "expected_code": "7300400481571"
+  },
+  {
+    "query": "ingredients in Coca-Cola Original Taste",
+    "expected_code": "5449000054227"
+  },
+  {
+    "query": "is Muesli Superfruits Raisins, cassis, cranberry, myrtille healthy",
+    "expected_code": "3229820782560"
+  },
+  {
+    "query": "Biscuits pavot citron calories",
+    "expected_code": "3175681066632"
+  },
+  {
+    "query": "how much sugar is in Nesquik",
+    "expected_code": "8445290133403"
+  },
+  {
+    "query": "is 1848 Chocolat en poudre healthy",
+    "expected_code": "16256866"
+  },
+  {
+    "query": "nutrition facts for S. Pellegrino Water",
+    "expected_code": "8002270014901"
+  },
+  {
+    "query": "ingredients in Ain Atlas",
+    "expected_code": "6111035001659"
+  },
+  {
+    "query": "Biscuits NUTELLA Biscuits Noisettes et Cacao x22 - 304g",
+    "expected_code": "8000500310427"
+  },
+  {
+    "query": "6111035000027",
+    "expected_code": "6111035000027"
+  },
+  {
+    "query": "ingredients in Noir Intense",
+    "expected_code": "3046920022651"
+  },
+  {
+    "query": "nutrition facts for Cioccolato fondente",
+    "expected_code": "20095291"
+  },
+  {
+    "query": "KRISPROLLS Complets calories",
+    "expected_code": "7311070032611"
+  },
+  {
+    "query": "how much sugar is in Sidi Ali",
+    "expected_code": "6111035002175"
+  },
+  {
+    "query": "Confiture de fraise",
+    "expected_code": "6111162000839"
+  },
+  {
+    "query": "St M\u00f4ret calories",
+    "expected_code": "3272770098090"
+  },
+  {
+    "query": "nutrition facts for Original",
+    "expected_code": "5010029000023"
+  },
+  {
+    "query": "NESTLE CHOCAPIC BIO C\u00e9r\u00e9ales - Boite de 375g calories",
+    "expected_code": "7613036669146"
+  },
+  {
+    "query": "isabelle",
+    "expected_code": "3274080005003"
+  },
+  {
+    "query": "Oulm\u00e8s Oulmes Eau Gazeuse",
+    "expected_code": "6111035003004"
+  },
+  {
+    "query": "how much sugar is in Aquafina 50cl",
+    "expected_code": "6111252421575"
+  },
+  {
+    "query": "Danone Activia C\u00e9r\u00e9ales",
+    "expected_code": "6111032002208"
+  },
+  {
+    "query": "ingredients in sauce tomate cuisin\u00e9e",
+    "expected_code": "8445290615350"
+  },
+  {
+    "query": "Go\u00fbter 4S Saveur pommes calories",
+    "expected_code": "3175681209282"
+  },
+  {
+    "query": "how much sugar is in Fibres",
+    "expected_code": "7300400481588"
+  },
+  {
+    "query": "nutrition facts for Coca-Cola",
+    "expected_code": "5449000000996"
+  },
+  {
+    "query": "how much sugar is in Tuc Original",
+    "expected_code": "5410041001204"
+  },
+  {
+    "query": "how much sugar is in Beurre de cacahu\u00e8tes",
+    "expected_code": "4056489620938"
+  },
+  {
+    "query": "nutrition facts for Figue & son",
+    "expected_code": "3251490332080"
+  },
+  {
+    "query": "ingredients in KING COOKIES",
+    "expected_code": "6111259343108"
+  },
+  {
+    "query": "how much sugar is in DANONE ASSIL BANANE",
+    "expected_code": "6111032001010"
+  },
+  {
+    "query": "ingredients in Coca Cola Original taste",
+    "expected_code": "5449000000439"
+  },
+  {
+    "query": "ingredients in \u063a\u0644\u0627\u0644 \u0627\u0644\u0642\u0645\u062d",
+    "expected_code": "6111242102002"
+  },
+  {
+    "query": "ingredients in Amandes d\u00e9cortiqu\u00e9es",
+    "expected_code": "20724696"
+  },
+  {
+    "query": "A\u00efn Soltane",
+    "expected_code": "6111248360130"
+  },
+  {
+    "query": "is Croustillant Chocolat healthy",
+    "expected_code": "3229820160672"
+  },
+  {
+    "query": "ingredients in \u0643\u064a\u0641\u064a\u0631",
+    "expected_code": "6111266963207"
+  },
+  {
+    "query": "nutrition facts for Pomme Noisette",
+    "expected_code": "3175681851849"
+  },
+  {
+    "query": "is Chips de lentilles saveur fines herbes healthy",
+    "expected_code": "3336971805021"
+  },
+  {
+    "query": "ingredients in Le nature",
+    "expected_code": "6111242100206"
+  },
+  {
+    "query": "nutrition facts for \u0428\u043e\u043a\u043e\u043b\u0430\u0434 85% \u043a\u0430\u043a\u0430\u043e\u0432\u0430 \u043c\u0430\u0441\u0430",
+    "expected_code": "20995553"
+  },
+  {
+    "query": "nutrition facts for ain saiss 50cl",
+    "expected_code": "6111128000088"
+  },
+  {
+    "query": "Nestl\u00e9 Nestl\u00e9 dessert Noir",
+    "expected_code": "7613035040823"
+  },
+  {
+    "query": "Yoplait Skyr nature 0%",
+    "expected_code": "3329770077003"
+  },
+  {
+    "query": "how much sugar is in Cracotte",
+    "expected_code": "3041090063114"
+  },
+  {
+    "query": "ingredients in LINDT EXCELLENCE Smooth Dark 78%",
+    "expected_code": "3046920010047"
+  },
+  {
+    "query": "ingredients in Fromage \u00e0 tartiner Nature fouett\u00e9 MADAME LOIK - 180g",
+    "expected_code": "3412290070101"
+  },
+  {
+    "query": "is Ain Sa\u00efss healthy",
+    "expected_code": "6111128000071"
+  },
+  {
+    "query": "nutrition facts for Frommage fondu",
+    "expected_code": "6111246722107"
+  },
+  {
+    "query": "ingredients in La Hollandaise Cheddar",
+    "expected_code": "6111203006653"
+  },
+  {
+    "query": "how much sugar is in Cookie cacao p\u00e9pites Sans Sucre",
+    "expected_code": "3175681105423"
+  },
+  {
+    "query": "Chicor\u00e9e & Caf\u00e9, RICOR\u00c9\u00ae L'Original, Bo\u00eete de 260g calories",
+    "expected_code": "7613035676497"
+  },
+  {
+    "query": "CORN FLAKES calories",
+    "expected_code": "3159470000120"
+  },
+  {
+    "query": "Tendre nature calories",
+    "expected_code": "6111242102781"
+  },
+  {
+    "query": "Pur beurre de cacahu\u00e8te",
+    "expected_code": "3760020507350"
+  },
+  {
+    "query": "nutrition facts for Cappy PULPY",
+    "expected_code": "5449000147417"
+  },
+  {
+    "query": "Tartine & Cuisine calories",
+    "expected_code": "6111099003897"
+  },
+  {
+    "query": "Sidi Ali",
+    "expected_code": "6111035000430"
+  },
+  {
+    "query": "Pain de mie Bio grandes tranches c\u00e9r\u00e9ales & graines 500g calories",
+    "expected_code": "3760049794298"
+  },
+  {
+    "query": "how much sugar is in \u0627\u0644\u0639\u064a\u0646",
+    "expected_code": "6111271800054"
+  }
+]

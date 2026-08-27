@@ -1,0 +1,162 @@
+{
+  "summary": {
+    "prompt_a": {
+      "groundedness": 5.0,
+      "correctness": 5.0,
+      "conciseness": 5.0
+    },
+    "prompt_b": {
+      "groundedness": 5.0,
+      "correctness": 4.875,
+      "conciseness": 5.0
+    }
+  },
+  "prompt_a_results": [
+    {
+      "question": "Is Chocapic high in sugar?",
+      "answer": "Chocapic contains 19.9g of sugar per 100g. This is relatively high compared to many other breakfast cereals.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Which has more fibre, a plain oat cereal or a chocolate cereal?",
+      "answer": "The nutrition facts per 100g for the two cereals are as follows:\n\n**Plain Oat Cereal (Flocons d'avoine compl\u00e8te)**  \n- Fiber: 9.0g  \n- Sugars: 1.1g  \n- Protein: 11.0g  \n\n**Chocolate Cereal (Cruesli Chocolat noir)**  \n- Fiber: 10.0g  \n- Sugars: 16.0g  \n- Protein: 8.1g  \n\n**Comparison:**  \nThe chocolate cereal has more fiber (10.0g) compared to the plain oat cereal (9.0g).",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Find me a snack with less than 5g of sugar per 100g.",
+      "answer": "Here are some snacks with less than 5g of sugar per 100g:\n\n1. **\u041f\u0435\u0447\u0438\u0432\u043e zero sugar free** (Gull\u00f3n)\n   - Sugars: 5.0g\n   - Fiber: 9.3g\n   - Protein: 6.1g\n   - Salt: 0.65g\n   - Energy: 431 kcal\n\n2. **Chocolate con leche y almendras** (Maruja)\n   - Sugars: 0.0g\n   - Fiber: 0.0g\n   - Protein: 5.3g\n   - Salt: 0.28g\n   - Energy: 533 kcal\n\n3. **Cookie cacao p\u00e9pites Sans Sucre** (Gerbl\u00e9)\n   - Sugars: 0.0g\n   - Fiber: 8.9g\n   - Protein: 8.0g\n   - Salt: 0.21g\n   - Energy: 414 kcal\n\n4. **Chips de lentilles saveur fines herbes** (Vico)\n   - Sugars: 2.3g\n   - Fiber: 7.4g\n   - Protein: 13.0g\n   - Salt: 1.1g\n   - Energy: 453 kcal\n\n5. **Lightly sea salted crisps** (Tyrrells)\n   - Sugars: 0.4g\n   - Fiber: 6.7g\n   - Protein: 6.9g\n   - Salt: 0.84g\n   - Energy: 519 kcal\n\n6. **Tartines craquantes Sarrasin** (NATURENVIE)\n   - Sugars: 1.0g\n   - Fiber: 4.5g\n   - Protein: 11.0g\n   - Salt: 0.57g\n   - Energy: 362 kcal\n\nLet me know if you need more information on any of these products!",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "What are the ingredients in Alpro oat drink?",
+      "answer": "The ingredients in Alpro Smooth Subtle Creamy Oat drink are:\n\n- Water\n- Oats (9.8%)\n- Soluble corn fiber\n- Sunflower oil\n- Calcium phosphate\n- Sea salt\n- Stabilizer (gellan gum)\n- Vitamins (B2, B12, D2)",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Compare the salt content of two different dairy products in the database.",
+      "answer": "Here is the salt content comparison for the two dairy products:\n\n1. **Goldium cr\u00e9meux**\n   - Salt: **0.32 g per 100 g**\n\n2. **Perly**\n   - Salt: **0.0 g per 100 g**\n\nGoldium cr\u00e9meux has significantly more salt than Perly.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Suggest a high-protein, low-sugar breakfast option.",
+      "answer": "Here are some high-protein, low-sugar breakfast options:\n\n1. **Flocons d'avoine** by BJORG\n   - Protein: 11.0 g\n   - Sugars: 1.7 g\n   - Ingredients: Flocons d'avoine compl\u00e8te issue de l'agriculture biologique.\n\n2. **Original** by Weetabix\n   - Protein: 12.0 g\n   - Sugars: 4.2 g\n   - Ingredients: Volkoren tarwe (95%), gerstemoutextract, suiker, zout, niacine, ijzer, vitamines B2, B1 en B9.\n\n3. **Flocons d'avoine compl\u00e8te** by Quaker\n   - Protein: 11.0 g\n   - Sugars: 1.1 g\n   - Ingredients: 100% Flocons d'avoine.\n\nThese options provide a good source of protein while keeping sugar content low.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "What's the nutriscore of the most sugary breakfast cereal you can find?",
+      "answer": "The most sugary breakfast cereal I found is \"Cruesly m\u00e9lange de noix\" by Quaker, which contains 12g of sugar per 100g. Its nutriscore grade is \"B\".",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Does the database have any information about a product called 'Zorblax Crunch'?",
+      "answer": "There is no information available about a product called 'Zorblax Crunch' in the database.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    }
+  ],
+  "prompt_b_results": [
+    {
+      "question": "Is Chocapic high in sugar?",
+      "answer": "Chocapic contains 19.9g of sugar per 100g, which is relatively high for a breakfast cereal. If you're monitoring your sugar intake, this is an important factor to consider.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Which has more fibre, a plain oat cereal or a chocolate cereal?",
+      "answer": "- **Plain Oat Cereal** (Flocons d'avoine compl\u00e8te):\n  - **Fibre**: 9.0g per 100g\n  \n- **Chocolate Cereal** (Cruesli Chocolat noir):\n  - **Fibre**: 10.0g per 100g\n\nThe chocolate cereal has more fibre (10.0g) compared to the plain oat cereal (9.0g).",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Find me a snack with less than 5g of sugar per 100g.",
+      "answer": "Here are some snacks with less than 5g of sugar per 100g:\n\n1. **\u041f\u0435\u0447\u0438\u0432\u043e zero sugar free** (Gull\u00f3n)\n   - Sugars: 5.0g\n   - Energy: 431 kcal\n   - Fat: 17.0g\n   - Fiber: 9.3g\n   - Protein: 6.1g\n   - Salt: 0.65g\n\n2. **Chocolate con leche y almendras** (Maruja)\n   - Sugars: 0.0g\n   - Energy: 533 kcal\n   - Fat: 32.0g\n   - Fiber: 0.0g\n   - Protein: 5.3g\n   - Salt: 0.28g\n\n3. **Cookie cacao p\u00e9pites Sans Sucre** (Gerbl\u00e9)\n   - Sugars: 0.0g\n   - Energy: 414 kcal\n   - Fat: 18.0g\n   - Fiber: 8.9g\n   - Protein: 8.0g\n   - Salt: 0.21g\n\n4. **Chips de lentilles saveur fines herbes** (Vico)\n   - Sugars: 2.3g\n   - Energy: 453 kcal\n   - Fat: 19.0g\n   - Fiber: 7.4g\n   - Protein: 13.0g\n   - Salt: 1.1g\n\n5. **Lightly sea salted crisps** (Tyrrells)\n   - Sugars: 0.4g\n   - Energy: 519 kcal\n   - Fat: 29.3g\n   - Fiber: 6.7g\n   - Protein: 6.9g\n   - Salt: 0.84g\n\n6. **Tartines craquantes Sarrasin** (NATURENVIE)\n   - Sugars: 1.0g\n   - Energy: 362 kcal\n   - Fat: 2.3g\n   - Fiber: 4.5g\n   - Protein: 11.0g\n   - Salt: 0.57g\n\nLet me know if you need more information!",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 4,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "What are the ingredients in Alpro oat drink?",
+      "answer": "The ingredients in Alpro smooth subtle creamy oat drink are as follows (per 100g):\n\n- Water\n- Oats (9.8%)\n- Soluble corn fiber\n- Sunflower oil\n- Calcium phosphate\n- Sea salt\n- Stabilizer (gellan gum)\n- Vitamins (B2, B12, D2)\n\nThis drink offers a creamy texture with a Nutri-Score grade of C.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Compare the salt content of two different dairy products in the database.",
+      "answer": "Here is the salt content comparison for the two dairy products:\n\n1. **Perly**\n   - Salt: **0.0 g** per 100g\n   - Other details: \n     - Energy: 97 kcal\n     - Fat: 3.0 g\n     - Saturated Fat: 0.0 g\n     - Carbohydrates: 9.4 g\n     - Sugars: 9.4 g\n     - Proteins: 8.0 g\n\n2. **Goldium cr\u00e9meux**\n   - Salt: **0.32 g** per 100g\n   - Other details:\n     - Energy: 225 kcal\n     - Fat: 24.0 g\n     - Saturated Fat: 14.0 g\n     - Carbohydrates: 3.0 g\n     - Sugars: 3.0 g\n     - Proteins: 5.0 g\n\n**Conclusion:** Perly contains no salt, while Goldium cr\u00e9meux has 0.32 g of salt per 100g.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Suggest a high-protein, low-sugar breakfast option.",
+      "answer": "Here are some high-protein, low-sugar breakfast options:\n\n1. **Flocons d'avoine** (BJORG)\n   - Protein: 11.0g\n   - Sugar: 1.7g\n   - Ingredients: Flocons d'avoine compl\u00e8tes issue de l'agriculture biologique.\n   - Nutritional Info: 363 kcal, 7.1g fat, 58.0g carbohydrates, 11.0g fiber, 0.02g salt per 100g.\n\n2. **Original** (Weetabix)\n   - Protein: 12.0g\n   - Sugar: 4.2g\n   - Ingredients: Whole wheat (95%), malt extract, sugar, salt, niacin, iron, vitamins B2, B1, and B9.\n   - Nutritional Info: 362 kcal, 2.0g fat, 69.0g carbohydrates, 10.0g fiber, 0.28g salt per 100g.\n\n3. **Flocons d'avoine compl\u00e8tes** (Quaker)\n   - Protein: 11.0g\n   - Sugar: 1.1g\n   - Ingredients: 100% Flocons d'avoine.\n   - Nutritional Info: 395 kcal, 8.0g fat, 60.0g carbohydrates, 9.0g fiber, 0.01g salt per 100g.\n\nThese options are nutritious and fit your criteria well!",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "What's the nutriscore of the most sugary breakfast cereal you can find?",
+      "answer": "The most sugary breakfast cereal I found is **Chocapic** by Nestl\u00e9, which contains **19.9g of sugar per 100g**. Its Nutri-Score is **B**.",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    },
+    {
+      "question": "Does the database have any information about a product called 'Zorblax Crunch'?",
+      "answer": "There is no product called \"Zorblax Crunch\" in the database. Here are some unrelated products that were found:\n\n1. **Cracotte** (Snacks)\n2. **Granola L'Original** (Snacks)\n3. **Country Crisp - Chocolat noir 70% cacao** (Breakfast Cereals)\n4. **Cruesli Chocolat noir** (Breakfast Cereals)\n5. **Fourr\u00e9es Chocolat Noir** (Snacks)\n\nIf you have any other queries or need information about other products, let me know!",
+      "scores": {
+        "groundedness": 5,
+        "correctness": 5,
+        "conciseness": 5
+      }
+    }
+  ]
+}

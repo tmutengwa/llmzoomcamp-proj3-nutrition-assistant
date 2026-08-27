@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring Dashboard</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  .cards { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .card { border: 1px solid #ccc4; border-radius: 0.6rem; padding: 1rem 1.5rem; flex: 1; min-width: 140px; }
+  .card .value { font-size: 1.8rem; font-weight: 600; }
+  .card .label { color: #888; font-size: 0.85rem; }
+  #chart { display: flex; align-items: flex-end; gap: 4px; height: 100px; margin-bottom: 2rem; }
+  #chart .bar { background: #2563eb; flex: 1; min-width: 6px; border-radius: 2px 2px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #ccc4; vertical-align: top; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Monitoring Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="value" id="total">-</div><div class="label">Total feedback</div></div>
+  <div class="card"><div class="value" id="up">-</div><div class="label">👍 Up</div></div>
+  <div class="card"><div class="value" id="down">-</div><div class="label">👎 Down</div></div>
+</div>
+<h3>Feedback per day</h3>
+<div id="chart"></div>
+<h3>Recent feedback</h3>
+<table>
+  <thead><tr><th>When</th><th>Rating</th><th>Question</th><th>Answer</th></tr></thead>
+  <tbody id="recent"></tbody>
+</table>
+<p><a href="/">← back to assistant</a></p>
+
+<script>
+fetch('/stats').then(r => r.json()).then(stats => {
+  document.getElementById('total').textContent = stats.total_feedback;
+  document.getElementById('up').textContent = stats.up;
+  document.getElementById('down').textContent = stats.down;
+
+  const chart = document.getElementById('chart');
+  const max = Math.max(1, ...stats.by_day.map(d => d.count));
+  for (const d of stats.by_day) {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (d.count / max * 100) + '%';
+    bar.title = `${d.day}: ${d.count}`;
+    chart.appendChild(bar);
+  }
+  if (stats.by_day.length === 0) chart.textContent = 'No feedback yet.';
+
+  const tbody = document.getElementById('recent');
+  for (const row of stats.recent) {
+    const tr = document.createElement('tr');
+    const cell = (text) => { const td = document.createElement('td'); td.textContent = text; return td; };
+    tr.appendChild(cell(row.created_at));
+    tr.appendChild(cell(row.rating === 'up' ? '👍' : '👎'));
+    tr.appendChild(cell(row.question));
+    tr.appendChild(cell(row.answer));
+    tbody.appendChild(tr);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrition Facts Assistant</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.3rem; }
+  #log { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+  .msg { padding: 0.6rem 0.9rem; border-radius: 0.6rem; max-width: 85%; white-space: pre-wrap; }
+  .user { background: #2563eb; color: white; align-self: flex-end; }
+  .assistant { background: #e5e7eb; color: #111; align-self: flex-start; }
+  @media (prefers-color-scheme: dark) { .assistant { background: #2a2a2a; color: #eee; } }
+  form { display: flex; gap: 0.5rem; }
+  input[type=text] { flex: 1; padding: 0.6rem; font-size: 1rem; }
+  button { padding: 0.6rem 1rem; font-size: 1rem; cursor: pointer; }
+  .feedback { margin-top: 0.25rem; align-self: flex-start; }
+  .feedback button { padding: 0.1rem 0.5rem; font-size: 0.9rem; margin-right: 0.3rem; }
+  .hint { color: #666; font-size: 0.85rem; margin-top: 1rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Nutrition Facts Assistant</h1>
+<div id="log"></div>
+<form id="form">
+  <input id="question" type="text" placeholder="e.g. is Chocapic high in sugar?" autocomplete="off" required>
+  <button type="submit">Ask</button>
+</form>
+<p class="hint">Answers are grounded in the Open Food Facts product database via search/lookup tools — see <a href="/dashboard">/dashboard</a> for feedback stats.</p>
+
+<script>
+const log = document.getElementById('log');
+const form = document.getElementById('form');
+const input = document.getElementById('question');
+
+function addMessage(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.textContent = text;
+  log.appendChild(div);
+  window.scrollTo(0, document.body.scrollHeight);
+  return div;
+}
+
+function addFeedback(question, answer) {
+  const div = document.createElement('div');
+  div.className = 'feedback';
+  const up = document.createElement('button');
+  up.textContent = '👍';
+  const down = document.createElement('button');
+  down.textContent = '👎';
+  const rate = async (rating) => {
+    up.disabled = down.disabled = true;
+    await fetch('/feedback', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, answer, rating}),
+    });
+    div.textContent = 'Thanks for the feedback!';
+  };
+  up.onclick = () => rate('up');
+  down.onclick = () => rate('down');
+  div.appendChild(up);
+  div.appendChild(down);
+  log.appendChild(div);
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+  addMessage('user', question);
+  input.value = '';
+  input.disabled = true;
+  const pending = addMessage('assistant', 'Thinking...');
+  try {
+    const resp = await fetch('/ask', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question}),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || 'request failed');
+    pending.textContent = data.answer;
+    addFeedback(question, data.answer);
+  } catch (err) {
+    pending.textContent = 'Error: ' + err.message;
+  } finally {
+    input.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</body>
+</html>

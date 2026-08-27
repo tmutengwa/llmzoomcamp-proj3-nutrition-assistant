@@ -1,0 +1,33 @@
+# Render Blueprint — deploys the FastAPI interface as a Docker web service.
+# This is the primary/production deployment target for this project.
+#
+# Setup:
+#   1. New > Blueprint on Render, point at this repo.
+#   2. Set OPENAI_API_KEY in the service's environment (marked sync:false
+#      below so Render prompts for it rather than storing it in git).
+#   3. The persistent disk keeps data/off_products.duckdb (products,
+#      embeddings, feedback) across deploys/restarts.
+#   4. Ingestion doesn't run automatically on Render — it's driven by
+#      Airflow locally (docker-compose.yml). To (re)populate or refresh the
+#      DB in place on Render, run a one-off Job against this service (Render
+#      dashboard > Jobs, or `render jobs` CLI) with the command
+#      `python ingest.py && python -m retrieval.embeddings`, so it runs
+#      against the same attached disk. Verify exact one-off-job invocation
+#      against current Render docs, since that surface has changed over time.
+services:
+  - type: web
+    name: nutrition-facts-assistant
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DB_PATH
+        value: /var/data/off_products.duckdb
+    disk:
+      name: nutrition-data
+      mountPath: /var/data
+      sizeGB: 1
