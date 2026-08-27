@@ -155,7 +155,12 @@ def load_into_duckdb(products: list[dict], db_path: Path) -> None:
     con = duckdb.connect(str(db_path))
     con.execute(SCHEMA)
     existing = {row[0] for row in con.execute("SELECT code FROM products").fetchall()}
-    new_products = [p for p in products if p["code"] not in existing]
+    # A product can appear under more than one fetched category (e.g. both
+    # "snacks" and "beverages"), so `products` itself can contain duplicate
+    # codes even though none are in `existing` yet — executemany rejects two
+    # rows with the same primary key in one batch, so dedupe within the
+    # batch too, not just against what's already stored.
+    new_products = list({p["code"]: p for p in products if p["code"] not in existing}.values())
     if new_products:
         columns = list(new_products[0].keys())
         placeholders = ", ".join("?" for _ in columns)
