@@ -8,6 +8,13 @@
 #      Render prompts for it rather than storing it in git).
 #   3. Set ADMIN_TOKEN to the same random secret on BOTH services (also
 #      sync:false) — it authenticates the cron job's call to /admin/refresh.
+#      Once the web service has deployed and you have its public URL (e.g.
+#      https://nutrition-facts-assistant-zivk.onrender.com from the Render
+#      dashboard), set APP_URL to that on the cron job too. (An earlier
+#      version tried to derive this via fromService's `property: host`, but
+#      that resolves to Render's internal hostname, which doesn't terminate
+#      TLS on 443 — https requests to it get connection-refused. Confirmed
+#      by an actual failed run, not just docs.)
 #   4. The persistent disk keeps data/off_products.duckdb (products,
 #      embeddings, feedback) across deploys/restarts. Local ingestion
 #      (Airflow, docker-compose.yml) doesn't touch this at all.
@@ -54,11 +61,9 @@ services:
     envVars:
       - key: ADMIN_TOKEN
         sync: false
-      - key: APP_HOST
-        fromService:
-          type: web
-          name: nutrition-facts-assistant
-          property: host
-        # `property: host` should resolve to the web service's public
-        # hostname (no scheme) — verify against current Render docs, since
-        # fromService's available properties have changed over time.
+      - key: APP_URL
+        sync: false
+        # Set manually to the web service's public URL, e.g.
+        # https://nutrition-facts-assistant-zivk.onrender.com — only known
+        # after the web service's first deploy, and specific to your
+        # instance (Render appends a random suffix on name collisions).

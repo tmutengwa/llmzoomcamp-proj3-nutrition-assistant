@@ -308,14 +308,21 @@ alternative.
   failures (OFF's 503s — see [the reliability
   note](#a-note-on-open-food-facts-reliability)) are skipped rather than
   losing the whole run. Set `ADMIN_TOKEN` to the same random value on both
-  services in the Render dashboard.
+  services, and set `APP_URL` on the cron job to the web service's public
+  URL (e.g. `https://nutrition-facts-assistant-zivk.onrender.com`) once
+  it's known — only available after the web service's first deploy, and
+  specific to your instance (Render appends a random suffix on name
+  collisions). An earlier version tried to derive this automatically via
+  `fromService`'s `property: host`, but that resolves to Render's
+  *internal* hostname, which doesn't terminate TLS on 443 — confirmed by
+  an actual cron run failing with `ConnectionRefusedError`, not just a
+  docs mismatch. Manual `APP_URL` is what `render.yaml` uses now.
 - For a full/large pull instead of the bounded cron top-up, run a one-off
   Job against the web service (Render dashboard > Jobs, or the `render`
   CLI) so it executes against the same attached disk, e.g.
   `python ingest.py --max-per-category 500 && python -m retrieval.embeddings`.
-  Verify the exact one-off-job invocation and `fromService` env-var syntax
-  in `render.yaml` against current Render docs — both surfaces have
-  evolved.
+  Verify the exact one-off-job invocation against current Render docs —
+  that surface has evolved.
 
 ### AWS Lambda (alternative / serverless path)
 

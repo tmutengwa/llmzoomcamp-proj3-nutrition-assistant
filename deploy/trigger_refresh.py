@@ -8,6 +8,13 @@ job re-running ingest.py against a DB file the deployed app would never
 see, it just POSTs to /admin/refresh; the running app (which owns the
 disk) does the actual fetch/load/embed. See app/admin.py and the
 /admin/refresh handler in app/main.py.
+
+APP_URL must be the service's public URL (e.g.
+https://nutrition-facts-assistant-zivk.onrender.com), set manually in the
+Render dashboard once the web service exists. render.yaml originally tried
+to derive this via fromService's `property: host`, but that resolves to
+Render's internal hostname, which doesn't terminate TLS on 443 the way the
+public edge does — https requests to it get connection-refused.
 """
 
 from __future__ import annotations
@@ -21,10 +28,10 @@ REQUEST_TIMEOUT_SECONDS = 600  # a full bounded refresh (5 categories, retries) 
 
 
 def main() -> int:
-    app_host = os.environ["APP_HOST"]  # set via render.yaml's fromService
+    app_url = os.environ["APP_URL"].rstrip("/")
     admin_token = os.environ["ADMIN_TOKEN"]
 
-    url = f"https://{app_host}/admin/refresh"
+    url = f"{app_url}/admin/refresh"
     resp = requests.post(
         url, headers={"X-Admin-Token": admin_token}, timeout=REQUEST_TIMEOUT_SECONDS
     )
