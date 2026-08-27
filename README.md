@@ -71,7 +71,10 @@ Open Food Facts API
                 ├── POST /ask         → agent.answer_question
                 ├── POST /feedback    → app/monitoring.py → feedback table
                 ├── GET  /stats       aggregate feedback stats
-                └── GET  /dashboard   monitoring dashboard (app/static/dashboard.html)
+                ├── GET  /dashboard   monitoring dashboard (app/static/dashboard.html)
+                └── POST /admin/refresh  → app/admin.py (bounded ingest + embed,
+                                           token-protected; called by the Render
+                                           Cron Job, see Deployment)
 
 eval/
 ├── generate_ground_truth.py  template-based (query → expected product code)
@@ -279,23 +282,39 @@ alternative.
 
 ### Render (production target)
 
-`render.yaml` (Blueprint) + `deploy/Dockerfile` define a single Docker web
-service:
+`render.yaml` (Blueprint) defines two services, both built from
+`deploy/Dockerfile`:
 
 ```bash
 # from the Render dashboard: New > Blueprint, point at this repo
 ```
 
-- `OPENAI_API_KEY` is left `sync: false` in `render.yaml` so Render
-  prompts for it instead of it living in the repo.
-- A 1GB persistent disk is mounted at `/var/data` so
-  `data/off_products.duckdb` (products, embeddings, feedback) survives
-  deploys and restarts — set via `DB_PATH=/var/data/off_products.duckdb`.
-- Render doesn't run ingestion automatically. To (re)populate the DB in
-  place, run a one-off Job against this service (Render dashboard > Jobs,
-  or the `render` CLI) so it executes against the same attached disk, e.g.
-  `python ingest.py && python -m retrieval.embeddings`. Verify the exact
-  one-off-job invocation against current Render docs — that surface has
+- **`nutrition-facts-assistant`** (web) — the FastAPI app.
+  `OPENAI_API_KEY` and `ADMIN_TOKEN` are left `sync: false` so Render
+  prompts for them instead of storing them in git (`ADMIN_TOKEN` is a
+  secret you pick — see below). A 1GB persistent disk is mounted at
+  `/var/data` so `data/off_products.duckdb` (products, embeddings,
+  feedback) survives deploys and restarts.
+- **`nutrition-ingestion-cron`** (cron, daily @ 03:00 UTC) — keeps that
+  data fresh. Render Cron Jobs can't mount another service's disk, so
+  rather than running `ingest.py` itself (which would write to a DB file
+  the web service never sees), it runs `deploy/trigger_refresh.py`, which
+  just `POST`s to the web service's own `/admin/refresh` endpoint
+  (`app/admin.py`) with `X-Admin-Token: $ADMIN_TOKEN`. The web service —
+  which owns the disk — does the actual fetch/load/embed and returns a
+  small JSON summary (`fetched`, `embedded`, `total_products`,
+  `failed_categories`). Each run is a bounded top-up
+  (`DEFAULT_MAX_PER_CATEGORY = 100` in `app/admin.py`), and per-category
+  failures (OFF's 503s — see [the reliability
+  note](#a-note-on-open-food-facts-reliability)) are skipped rather than
+  losing the whole run. Set `ADMIN_TOKEN` to the same random value on both
+  services in the Render dashboard.
+- For a full/large pull instead of the bounded cron top-up, run a one-off
+  Job against the web service (Render dashboard > Jobs, or the `render`
+  CLI) so it executes against the same attached disk, e.g.
+  `python ingest.py --max-per-category 500 && python -m retrieval.embeddings`.
+  Verify the exact one-off-job invocation and `fromService` env-var syntax
+  in `render.yaml` against current Render docs — both surfaces have
   evolved.
 
 ### AWS Lambda (alternative / serverless path)

@@ -1,19 +1,29 @@
-# Render Blueprint — deploys the FastAPI interface as a Docker web service.
-# This is the primary/production deployment target for this project.
+# Render Blueprint — deploys the FastAPI interface as a Docker web service,
+# plus a Cron Job that keeps its data fresh. This is the primary/production
+# deployment target for this project.
 #
 # Setup:
 #   1. New > Blueprint on Render, point at this repo.
-#   2. Set OPENAI_API_KEY in the service's environment (marked sync:false
-#      below so Render prompts for it rather than storing it in git).
-#   3. The persistent disk keeps data/off_products.duckdb (products,
-#      embeddings, feedback) across deploys/restarts.
-#   4. Ingestion doesn't run automatically on Render — it's driven by
-#      Airflow locally (docker-compose.yml). To (re)populate or refresh the
-#      DB in place on Render, run a one-off Job against this service (Render
-#      dashboard > Jobs, or `render jobs` CLI) with the command
-#      `python ingest.py && python -m retrieval.embeddings`, so it runs
-#      against the same attached disk. Verify exact one-off-job invocation
-#      against current Render docs, since that surface has changed over time.
+#   2. Set OPENAI_API_KEY on the web service (marked sync:false below so
+#      Render prompts for it rather than storing it in git).
+#   3. Set ADMIN_TOKEN to the same random secret on BOTH services (also
+#      sync:false) — it authenticates the cron job's call to /admin/refresh.
+#   4. The persistent disk keeps data/off_products.duckdb (products,
+#      embeddings, feedback) across deploys/restarts. Local ingestion
+#      (Airflow, docker-compose.yml) doesn't touch this at all.
+#   5. Ingestion in production runs two ways:
+#      - Scheduled: the nutrition-ingestion-cron job below POSTs to the web
+#        service's own /admin/refresh (app/main.py) on a schedule. It calls
+#        over HTTP rather than running ingest.py itself because Render Cron
+#        Jobs can't mount another service's disk — the web service (which
+#        owns the disk) has to do the actual write. Each run is a bounded
+#        top-up (app/admin.py's DEFAULT_MAX_PER_CATEGORY), not a full pull.
+#      - One-off/full pull: run a one-off Job against the web service
+#        (Render dashboard > Jobs, or `render jobs` CLI) with
+#        `python ingest.py --max-per-category 500 && python -m retrieval.embeddings`,
+#        so it runs against the same attached disk. Verify exact one-off-job
+#        invocation against current Render docs, since that surface has
+#        changed over time.
 services:
   - type: web
     name: nutrition-facts-assistant
@@ -25,9 +35,30 @@ services:
     envVars:
       - key: OPENAI_API_KEY
         sync: false
+      - key: ADMIN_TOKEN
+        sync: false
       - key: DB_PATH
         value: /var/data/off_products.duckdb
     disk:
       name: nutrition-data
       mountPath: /var/data
       sizeGB: 1
+
+  - type: cron
+    name: nutrition-ingestion-cron
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    schedule: "0 3 * * *"  # daily, 03:00 UTC — matches the local Airflow DAG's @daily cadence
+    dockerCommand: python deploy/trigger_refresh.py
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: APP_HOST
+        fromService:
+          type: web
+          name: nutrition-facts-assistant
+          property: host
+        # `property: host` should resolve to the web service's public
+        # hostname (no scheme) — verify against current Render docs, since
+        # fromService's available properties have changed over time.

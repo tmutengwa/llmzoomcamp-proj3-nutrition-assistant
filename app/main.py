@@ -8,10 +8,12 @@ framework-specific code lives here.
 
 from __future__ import annotations
 
+import hmac
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -19,8 +21,11 @@ from pydantic import BaseModel
 load_dotenv()
 
 from agent.agent import answer_question
+from app.admin import refresh as run_refresh
 from app.db import get_connection
 from app.monitoring import get_stats, log_feedback
+
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN")
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -43,6 +48,13 @@ class FeedbackRequest(BaseModel):
     answer: str
     rating: str  # "up" | "down"
     comment: str | None = None
+
+
+class RefreshResponse(BaseModel):
+    fetched: int
+    embedded: int
+    total_products: int
+    failed_categories: list[str]
 
 
 @app.get("/")
@@ -93,3 +105,19 @@ def stats():
         return get_stats(con)
     finally:
         con.close()
+
+
+@app.post("/admin/refresh", response_model=RefreshResponse)
+def admin_refresh(x_admin_token: str | None = Header(default=None)):
+    """Pull a bounded batch of fresh products and (re-)embed them, against
+    this instance's own DB_PATH/disk. Meant to be called by the Render Cron
+    Job (deploy/trigger_refresh.py) — see the comment in render.yaml for why
+    the cron job doesn't touch the DB file directly. Runs synchronously
+    in-request, so it's intentionally kept bounded (app/admin.py).
+    """
+    if not ADMIN_TOKEN or not x_admin_token or not hmac.compare_digest(x_admin_token, ADMIN_TOKEN):
+        raise HTTPException(403, "forbidden")
+    try:
+        return run_refresh()
+    except RuntimeError as e:
+        raise HTTPException(503, str(e))
